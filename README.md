@@ -6,7 +6,7 @@ farmer to the consumer. Every stage update is written as a real transaction to a
 contract on a local Hardhat blockchain, while MongoDB stores the full business records. Consumers
 can scan a QR code (or type a Produce ID) and verify the entire journey without an account.
 
-The project was built for **College Review 2** and includes a seeded demo, seven role dashboards,
+The project was built for traceble single journey and includes a seeded demo, seven role dashboards,
 QR labels, a public verification page, 76 automated API checks and 7 smart-contract tests.
 
 ---
