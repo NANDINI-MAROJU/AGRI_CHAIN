@@ -1,3 +1,4 @@
+
 # AgriChain — Blockchain-Based Supply Chain Transparency for Agricultural Produce
 
 A complete, runnable full-stack project that tracks a batch of agricultural produce from the
@@ -887,4 +888,5 @@ Use this sequence for the demonstration:
 ---
 
 **Project title:** Blockchain-Based Supply Chain Transparency for Agricultural Produce
-**Stack:** Node.js · Express · MongoDB · Solidity · Hardhat · Ethers.js · Bootstrap 5
+**Stack:** Node.js · Express · MongoDB · Solidity · Hardhat · Ethers.js · Bootstrap 5>
+# AGRI_CHAIN
