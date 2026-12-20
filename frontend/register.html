@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Create your AgriChain supply-chain account.">
+  <title>Create account — AgriChain</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="auth-body">
+  <main class="auth-shell">
+    <aside class="auth-aside">
+      <div>
+        <a class="brand" href="/"><img src="/assets/logo.svg" alt="AgriChain logo"><span>AgriChain<small>Farm to fork ledger</small></span></a>
+        <h2>Join the supply chain that proves its own story.</h2>
+        <p>Create an account for your farm, collection center, logistics company, warehouse, distribution business or retail shop.</p>
+        <div class="auth-points">
+          <div class="auth-point"><i class="bi bi-person-badge"></i><div><strong>Role-based workspaces</strong><span>Your dashboard only exposes the stage you are responsible for.</span></div></div>
+          <div class="auth-point"><i class="bi bi-qr-code"></i><div><strong>QR labels for every batch</strong><span>Give consumers a public page they can verify themselves.</span></div></div>
+          <div class="auth-point"><i class="bi bi-graph-up-arrow"></i><div><strong>Traceable quantities</strong><span>See exactly where weight was lost between stages.</span></div></div>
+        </div>
+      </div>
+      <p style="font-size:.72rem;color:rgba(255,255,255,.4);margin-top:3rem">AgriChain · Blockchain-Based Supply Chain Transparency for Agricultural Produce</p>
+    </aside>
+
+    <section class="auth-main">
+      <div class="auth-card" style="max-width:540px">
+        <a class="brand" href="/"><img src="/assets/logo.svg" alt="AgriChain logo"><span>AgriChain<small>Farm to fork ledger</small></span></a>
+        <h1>Create your account</h1>
+        <p>It takes less than a minute. Admin accounts are provisioned separately.</p>
+
+        <div class="auth-form-card">
+          <div class="alert alert-danger py-2 px-3 d-none" id="register-error" role="alert" style="font-size:.82rem"></div>
+          <form id="register-form" novalidate>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label" for="name">Full name <span style="color:var(--red)">*</span></label>
+                <input class="form-control" id="name" name="name" placeholder="e.g. Ramesh Patil" minlength="2" maxlength="80" autocomplete="name" required>
+                <div class="invalid-feedback" style="font-size:.75rem">Enter your full name.</div>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label" for="role">I am a <span style="color:var(--red)">*</span></label>
+                <select class="form-select" id="role" name="role" required>
+                  <option value="farmer">Farmer / grower</option>
+                  <option value="collection">Collection center</option>
+                  <option value="transporter">Transporter / logistics</option>
+                  <option value="warehouse">Warehouse operator</option>
+                  <option value="distributor">Distributor</option>
+                  <option value="retailer">Retailer</option>
+                </select>
+              </div>
+              <div class="col-12 mb-3">
+                <label class="form-label" for="email">Email address <span style="color:var(--red)">*</span></label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                  <input type="email" class="form-control" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                </div>
+                <div class="invalid-feedback" style="font-size:.75rem">Enter a valid email address.</div>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label" for="password">Password <span style="color:var(--red)">*</span></label>
+                <input type="password" class="form-control" id="password" name="password" placeholder="At least 8 characters" minlength="8" maxlength="72" autocomplete="new-password" required>
+                <div class="form-text" id="password-strength">Use 8+ characters with letters and numbers.</div>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label" for="confirm-password">Confirm password <span style="color:var(--red)">*</span></label>
+                <input type="password" class="form-control" id="confirm-password" placeholder="Repeat your password" autocomplete="new-password" required>
+                <div class="invalid-feedback" id="confirm-feedback" style="font-size:.75rem">Passwords do not match.</div>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label" for="organization">Farm / organization</label>
+                <input class="form-control" id="organization" name="organization" placeholder="e.g. Patil Farms, Nashik" maxlength="120">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label" for="phone">Phone</label>
+                <input class="form-control" id="phone" name="phone" placeholder="+91 98765 43210" maxlength="20" autocomplete="tel">
+              </div>
+              <div class="col-12 mb-3">
+                <label class="form-label" for="address">Address</label>
+                <input class="form-control" id="address" name="address" placeholder="Village / city, district, state" maxlength="250" autocomplete="street-address">
+              </div>
+              <div class="col-12 mb-3">
+                <label class="form-label" for="wallet-address">Blockchain wallet address (optional)</label>
+                <input class="form-control" id="wallet-address" name="walletAddress" placeholder="0x…" pattern="^0x[a-fA-F0-9]{40}$">
+                <div class="form-text">You can also connect MetaMask after signing in. The application relayer signs transactions for this demo.</div>
+              </div>
+            </div>
+            <button class="btn btn-brand w-100 btn-lg" type="submit" id="register-submit">
+              <i class="bi bi-person-plus"></i>Create account
+            </button>
+          </form>
+
+          <p class="text-center mt-4 mb-0" style="font-size:.83rem;color:var(--muted)">
+            Already have an account? <a href="/login">Sign in</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/register.js"></script>
+</body>
+</html>

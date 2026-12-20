@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Page not found on AgriChain. Verify a produce batch or return to the supply-chain transparency platform.">
+  <meta name="robots" content="noindex">
+  <title>Page not found — AgriChain</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .nf-shell { min-height: 100vh; display: flex; flex-direction: column; background: var(--cream); }
+    .nf-nav { padding: 1rem 0; }
+    .nf-main { flex: 1; display: flex; align-items: center; padding: 2rem 0 4rem; }
+    .nf-card { max-width: 620px; margin: 0 auto; text-align: center; }
+    .nf-code {
+      font-size: clamp(4.5rem, 14vw, 7rem);
+      font-weight: 800;
+      letter-spacing: -0.06em;
+      line-height: 0.9;
+      color: var(--forest-900);
+    }
+    .nf-code span { color: var(--green-500); }
+    .nf-card h1 { font-size: clamp(1.4rem, 3vw, 1.9rem); margin: 1rem 0 0.6rem; }
+    .nf-card p { color: var(--muted); max-width: 460px; margin: 0 auto 1.4rem; }
+    .nf-actions { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; }
+    .nf-search { max-width: 440px; margin: 1.8rem auto 0; }
+    .nf-search .form-text { font-size: 0.72rem; }
+    .nf-links { display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; margin-top: 1.8rem; font-size: 0.82rem; }
+    .nf-footer { border-top: 1px solid var(--line); padding: 1.2rem 0; color: var(--muted); font-size: 0.75rem; }
+  </style>
+</head>
+<body>
+  <div class="nf-shell">
+    <nav class="nf-nav">
+      <div class="container d-flex align-items-center gap-3">
+        <a class="brand" href="/">
+          <img src="/assets/logo.svg" alt="AgriChain logo">
+          <span>AgriChain<small>Farm to fork ledger</small></span>
+        </a>
+        <div class="ms-auto d-flex align-items-center gap-2">
+          <a class="btn btn-outline-brand btn-sm" href="/track"><i class="bi bi-upc-scan"></i><span class="d-none d-sm-inline">Verify produce</span></a>
+          <a class="btn btn-brand btn-sm" href="/login">Sign in</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="nf-main">
+      <div class="container">
+        <div class="nf-card">
+          <div class="nf-code">4<span>0</span>4</div>
+          <h1>This page slipped off the supply chain</h1>
+          <p>The page you were looking for does not exist, or it may have moved. You can still verify a produce batch using its ID.</p>
+          <div class="nf-actions">
+            <a class="btn btn-brand" href="/"><i class="bi bi-house-door"></i>Back to homepage</a>
+            <a class="btn btn-outline-brand" href="/track"><i class="bi bi-qr-code-scan"></i>Track produce</a>
+          </div>
+
+          <form class="nf-search" id="nf-track-form" novalidate>
+            <label class="form-label text-start w-100" for="nf-produce-id">Have a produce ID?</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-upc-scan"></i></span>
+              <input class="form-control" id="nf-produce-id" name="produceId" placeholder="e.g. AGRI-2026-XXXXXX" autocomplete="off" required>
+              <button class="btn btn-brand" type="submit">Verify</button>
+            </div>
+            <div class="form-text text-start">Enter the ID printed under the QR code on the produce label.</div>
+          </form>
+
+          <div class="nf-links">
+            <a href="/#how-it-works">How it works</a>
+            <a href="/#features">Features</a>
+            <a href="/#demo">Demo accounts</a>
+            <a href="/register">Create an account</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="nf-footer">
+      <div class="container d-flex justify-content-between flex-wrap gap-2">
+        <span>AgriChain · Blockchain-Based Supply Chain Transparency for Agricultural Produce</span>
+        <span>Error 404 · Page not found</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      var form = document.getElementById('nf-track-form');
+      var input = document.getElementById('nf-produce-id');
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var id = (input.value || '').trim().toUpperCase();
+        if (!id) {
+          input.classList.add('is-invalid');
+          input.focus();
+          return;
+        }
+        input.classList.remove('is-invalid');
+        window.location.href = '/track/' + encodeURIComponent(id);
+      });
+      input.addEventListener('input', function () {
+        input.classList.remove('is-invalid');
+      });
+    })();
+  </script>
+</body>
+</html>

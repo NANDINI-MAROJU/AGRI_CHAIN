@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="AgriChain logo">
+  <defs>
+    <linearGradient id="bg" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#14503c"/>
+      <stop offset="1" stop-color="#071f17"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="13" fill="url(#bg)"/>
+  <path d="M33.6 11.8c-8.2.4-15.2 4.5-16.9 11.7-1 4.3 1.2 8.7 5.3 10.5 7.6 3.3 14.6-3.1 14.2-11.2-.1-2.2-.6-4.2-1.4-6.1-.4-1 .1-2.1 1.1-2.6.7-.3.9-1.2.4-1.8-.6-.7-1.6-.7-2.7-.5Z" fill="#a8d5a2"/>
+  <path d="M15.2 35.6c2.4-8.1 8.1-13.8 16.9-17.1" fill="none" stroke="#0b2e23" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="13.5" cy="36.6" r="3.2" fill="#f7f5ee"/>
+  <circle cx="38" cy="9.7" r="2.4" fill="#a8d5a2"/>
+</svg>

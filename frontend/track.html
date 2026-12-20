@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Verify an agricultural produce batch on the AgriChain blockchain.">
+  <title>Verify produce — AgriChain</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="track-body">
+
+  <nav class="track-nav">
+    <div class="container d-flex align-items-center gap-3">
+      <a class="brand" href="/"><img src="/assets/logo.svg" alt="AgriChain logo"><span>AgriChain<small>Farm to fork ledger</small></span></a>
+      <div class="ms-auto d-flex gap-2 align-items-center">
+        <a class="btn btn-outline-brand btn-sm" href="/track"><i class="bi bi-upc-scan"></i><span class="d-none d-sm-inline">Verify another</span></a>
+        <a class="btn btn-soft btn-sm d-none" id="nav-dashboard" href="/login"><i class="bi bi-speedometer2"></i>Dashboard</a>
+        <a class="btn btn-brand btn-sm" id="nav-login" href="/login"><i class="bi bi-person"></i>Sign in</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="track-hero">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+        <div>
+          <div class="hero-eyebrow"><span class="dot"></span><span id="track-eyebrow">Public produce verification</span></div>
+          <h1 id="track-hero-title">Verify a produce batch</h1>
+          <div class="meta" id="track-hero-meta">
+            <span>Scan the QR label or enter the Produce ID printed beneath it.</span>
+          </div>
+        </div>
+        <div class="d-none d-md-flex gap-2 align-items-center" id="hero-badges">
+          <span class="badge-soft green" id="hero-verify-pill"><i class="bi bi-link-45deg"></i>Blockchain-backed</span>
+          <span class="track-id-chip" id="hero-produce-chip" hidden><i class="bi bi-upc-scan"></i><span></span></span>
+        </div>
+      </div>
+      <form class="track-search-card mt-4" id="track-search" novalidate>
+        <div class="row g-2 align-items-center">
+          <div class="col-lg-7">
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-upc-scan"></i></span>
+              <input class="form-control" id="track-input" placeholder="Enter Produce ID, e.g. AGRI-2026-AB12CD" aria-label="Produce ID" autocomplete="off">
+              <button class="btn btn-brand" type="submit"><i class="bi bi-search"></i>Verify</button>
+            </div>
+          </div>
+          <div class="col-lg-3">
+            <button class="btn btn-soft w-100" type="button" id="track-scan"><i class="bi bi-camera"></i>Scan QR label</button>
+          </div>
+          <div class="col-lg-2 text-lg-end">
+            <span class="text-muted-sm" style="font-size:.72rem"><i class="bi bi-shield-lock me-1"></i>No login needed</span>
+          </div>
+        </div>
+      </form>
+    </div>
+  </header>
+
+  <main class="container py-4" style="min-height:60vh">
+    <!-- Loading -->
+    <div id="track-loading" class="text-center py-5" style="display:none">
+      <div class="spinner-border" style="color:var(--green-500);width:2.4rem;height:2.4rem" role="status"></div>
+      <p class="text-muted-sm mt-3 mb-0">Reading the batch and replaying its blockchain hashes…</p>
+    </div>
+
+    <!-- Error -->
+    <div id="track-error" style="display:none">
+      <div class="track-search-card text-center py-5">
+        <div class="icon-circle" style="background:var(--red-soft);color:var(--red)"><i class="bi bi-search"></i></div>
+        <h3 style="font-size:1.2rem">We could not load that batch</h3>
+        <p class="text-muted-sm mx-auto" style="max-width:520px" id="track-error-message">Please check the Produce ID on the label and try again.</p>
+        <div class="d-flex gap-2 justify-content-center flex-wrap">
+          <button class="btn btn-brand" type="button" id="track-retry"><i class="bi bi-arrow-clockwise"></i>Try again</button>
+          <a class="btn btn-outline-brand" href="/track"><i class="bi bi-upc-scan"></i>Search another batch</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty / instructions -->
+    <div id="track-empty">
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-7">
+          <div class="track-search-card h-100">
+            <div class="d-flex gap-3 align-items-start">
+              <div class="product-avatar"><i class="bi bi-qr-code-scan"></i></div>
+              <div>
+                <h3 style="font-size:1.15rem">Scan the label on your produce</h3>
+                <p class="text-muted-sm mb-3">Every AgriChain batch label carries a QR code. Scan it with your phone camera, or type the Produce ID printed underneath.</p>
+                <button class="btn btn-brand" type="button" id="empty-scan"><i class="bi bi-camera"></i>Open QR scanner</button>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="row g-3">
+              <div class="col-sm-4"><div class="hstack"><i class="bi bi-link-45deg" style="color:var(--green-600)"></i><div><strong style="font-size:.82rem;display:block">On-chain proof</strong><span class="text-muted-sm" style="font-size:.72rem">Every stage is hashed</span></div></div></div>
+              <div class="col-sm-4"><div class="hstack"><i class="bi bi-clock-history" style="color:var(--green-600)"></i><div><strong style="font-size:.82rem;display:block">Full timeline</strong><span class="text-muted-sm" style="font-size:.72rem">Farmer to retailer</span></div></div></div>
+              <div class="col-sm-4"><div class="hstack"><i class="bi bi-sliders2" style="color:var(--green-600)"></i><div><strong style="font-size:.82rem;display:block">Quantity trail</strong><span class="text-muted-sm" style="font-size:.72rem">Every kg accounted for</span></div></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="track-verified-panel h-100">
+            <div class="d-flex align-items-center gap-2 mb-3"><span class="stat-icon green"><i class="bi bi-shield-check"></i></span><div><strong style="display:block">What you can verify</strong><span class="text-muted-sm" style="font-size:.72rem">Without creating an account</span></div></div>
+            <ul class="list-unstyled d-flex flex-column gap-2 mb-0" style="font-size:.82rem;color:#4a5a51">
+              <li><i class="bi bi-check2-circle me-2" style="color:var(--green-600)"></i>The original farm and harvest date</li>
+              <li><i class="bi bi-check2-circle me-2" style="color:var(--green-600)"></i>Each participant and handover location</li>
+              <li><i class="bi bi-check2-circle me-2" style="color:var(--green-600)"></i>Quantity changes at every stage</li>
+              <li><i class="bi bi-check2-circle me-2" style="color:var(--green-600)"></i>That database records match the chain</li>
+              <li><i class="bi bi-shield-lock me-2" style="color:var(--green-600)"></i>No phone numbers, emails or addresses</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 p-3 p-md-4" style="background:var(--green-50);border:1px dashed var(--line-strong);border-radius:14px">
+        <div class="d-flex flex-wrap gap-3 align-items-center">
+          <i class="bi bi-lightbulb" style="color:var(--green-600);font-size:1.2rem"></i>
+          <div class="flex-grow-1" style="font-size:.84rem">
+            <strong>Looking for the demo batch?</strong>
+            <span class="text-muted-sm">The seeded 1,000 kg Basmati Rice journey is featured on the home page, or sign in as a demo account to browse every batch.</span>
+          </div>
+          <a class="btn btn-outline-brand btn-sm" href="/login?email=admin%40agrichain.local">Open demo admin</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result -->
+    <div id="track-content" style="display:none">
+      <div class="track-layout">
+        <div class="d-flex flex-column gap-4">
+          <div class="card-panel">
+            <div class="card-panel-head">
+              <div class="track-product-head">
+                <div class="product-avatar" id="product-avatar"><i class="bi bi-box-seam"></i></div>
+                <div>
+                  <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <h3 id="product-name" style="font-size:1.25rem;margin:0">—</h3>
+                    <span id="product-stage"></span>
+                  </div>
+                  <div class="text-muted-sm mono mt-1" id="product-id">—</div>
+                  <div class="text-muted-sm" id="product-subtitle">—</div>
+                </div>
+              </div>
+              <div class="text-end">
+                <div class="stat-label" style="margin:0">Current quantity</div>
+                <div class="stat-value" style="font-size:1.4rem" id="product-quantity">—</div>
+                <div class="stat-foot" id="product-loss">—</div>
+              </div>
+            </div>
+            <div class="card-panel-body">
+              <div id="product-description" class="mb-3" style="font-size:.86rem;color:#4a5a51"></div>
+              <div class="row g-3">
+                <div class="col-sm-6 col-lg-3"><div class="text-muted-sm" style="font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;font-weight:700">Category</div><strong id="product-category" style="font-size:.86rem">—</strong></div>
+                <div class="col-sm-6 col-lg-3"><div class="text-muted-sm" style="font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;font-weight:700">Harvest date</div><strong id="product-harvest" style="font-size:.86rem">—</strong></div>
+                <div class="col-sm-6 col-lg-3"><div class="text-muted-sm" style="font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;font-weight:700">Farmer</div><strong id="product-farmer" style="font-size:.86rem">—</strong></div>
+                <div class="col-sm-6 col-lg-3"><div class="text-muted-sm" style="font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;font-weight:700">Farm location</div><strong id="product-farm-location" style="font-size:.86rem">—</strong></div>
+                <div class="col-sm-6 col-lg-3"><div class="text-muted-sm" style="font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;font-weight:700">Price / kg</div><strong id="product-price" style="font-size:.86rem">—</strong></div>
+                <div class="col-sm-6 col-lg-3"><div class="text-muted-sm" style="font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;font-weight:700">Total price</div><strong id="product-total-price" style="font-size:.86rem">—</strong></div>
+              </div>
+              <div id="product-quality-wrap" class="mt-3">
+                <span class="badge-soft green" id="product-quality" style="display:none"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-panel">
+            <div class="card-panel-head"><div><h3>Journey progress</h3><p>Stages completed for this batch</p></div><span class="badge-soft" id="stage-count">—</span></div>
+            <div class="card-panel-body" id="stage-progress"></div>
+          </div>
+
+          <div class="card-panel">
+            <div class="card-panel-head"><div><h3>Quantity trail</h3><p>How the recorded weight changed at each handover</p></div>
+              <span class="badge-soft amber" id="quantity-summary">—</span></div>
+            <div class="card-panel-body flush" id="quantity-trail"></div>
+          </div>
+
+          <div class="card-panel">
+            <div class="card-panel-head"><div><h3>Complete supply-chain timeline</h3><p>Every event, participant, location and transaction</p></div>
+              <button class="btn btn-outline-brand btn-sm" type="button" id="refresh-verification"><i class="bi bi-arrow-clockwise"></i>Re-verify</button></div>
+            <div class="card-panel-body" id="timeline"></div>
+          </div>
+        </div>
+
+        <aside class="track-side">
+          <div id="verification-panel"></div>
+
+          <div class="card-panel" id="purchase-panel">
+            <div class="card-panel-head"><div><h3>Buy this produce</h3><p>Order directly from this batch label</p></div><span class="badge-soft" id="purchase-availability">—</span></div>
+            <div class="card-panel-body">
+              <div class="d-flex justify-content-between align-items-center mb-1" style="font-size:.82rem"><span class="text-muted-sm">Price per kg</span><strong id="purchase-price">—</strong></div>
+              <div class="d-flex justify-content-between align-items-center mb-3" style="font-size:.82rem"><span class="text-muted-sm">Available quantity</span><strong id="purchase-available">—</strong></div>
+              <div id="purchase-order" class="alert alert-success py-2 px-3 d-none" style="font-size:.78rem"></div>
+              <button class="btn btn-brand w-100" type="button" id="purchase-button"><i class="bi bi-cart-plus me-1"></i>Purchase this batch</button>
+              <p class="text-muted-sm mt-2 mb-0" style="font-size:.7rem"><i class="bi bi-shield-lock me-1"></i>Demo checkout — no real payment is charged. The sale is recorded on the blockchain.</p>
+            </div>
+          </div>
+
+          <div class="card-panel">
+            <div class="card-panel-head"><div><h3>QR label</h3><p>Share or print this batch</p></div></div>
+            <div class="card-panel-body qr-panel">
+              <div class="qr-frame"><img id="qr-image" alt="QR code" width="190" height="190"></div>
+              <div class="qr-url" id="qr-url">—</div>
+              <div class="qr-actions">
+                <a class="btn btn-brand btn-sm" id="qr-download" href="#" download><i class="bi bi-download"></i>Download</a>
+                <button class="btn btn-outline-brand btn-sm" type="button" id="copy-track-link"><i class="bi bi-clipboard"></i>Copy link</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-panel">
+            <div class="card-panel-head"><div><h3>Blockchain record</h3><p>Proof stored on the smart contract</p></div><span id="chain-status-badge"></span></div>
+            <div class="card-panel-body">
+              <div class="chain-box" id="chain-box">—</div>
+            </div>
+          </div>
+
+          <div class="card-panel">
+            <div class="card-panel-head"><div><h3>Current custody</h3><p>Who holds the batch now</p></div></div>
+            <div class="card-panel-body">
+              <div class="participant-grid" style="grid-template-columns:1fr">
+                <div class="participant-card"><span class="p-role">Current owner</span><strong id="owner-name">—</strong><span id="owner-role">—</span></div>
+                <div class="participant-card"><span class="p-role">Current custodian</span><strong id="custodian-name">—</strong><span id="custodian-role">—</span></div>
+              </div>
+              <p class="text-muted-sm mt-3 mb-0" style="font-size:.7rem"><i class="bi bi-shield-lock me-1"></i>Only public supply-chain data is displayed. Contact details are never exposed.</p>
+            </div>
+          </div>
+
+          <div class="card-panel">
+            <div class="card-panel-head"><div><h3>Verification details</h3><p>Hash-by-hash checks</p></div></div>
+            <div class="card-panel-body" id="verification-details">—</div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="track-footer">
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+      <span>© <span id="track-year">2026</span> AgriChain · Public produce verification</span>
+      <span><i class="bi bi-link-45deg me-1"></i>Records checked against the deployed SupplyChain contract</span>
+    </div>
+  </footer>
+
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="/vendor/html5-qrcode/html5-qrcode.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/track.js"></script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AgriChain is a blockchain-based agricultural supply chain transparency platform. Track produce from farmer to retailer with QR verification and immutable records.">
+  <title>AgriChain — Blockchain Supply Chain Transparency for Agricultural Produce</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="landing">
+
+  <nav class="landing-nav">
+    <div class="container d-flex align-items-center py-2 gap-3">
+      <a class="brand" href="/">
+        <img src="/assets/logo.svg" alt="AgriChain logo">
+        <span>AgriChain<small>Farm to fork ledger</small></span>
+      </a>
+      <div class="d-none d-lg-flex align-items-center ms-3">
+        <a class="nav-link" href="#how-it-works">How it works</a>
+        <a class="nav-link" href="#features">Features</a>
+        <a class="nav-link" href="#blockchain">Blockchain</a>
+        <a class="nav-link" href="#demo">Demo accounts</a>
+      </div>
+      <div class="ms-auto d-flex align-items-center gap-2">
+        <a class="btn btn-outline-brand btn-sm" href="/track" title="Verify produce">
+          <i class="bi bi-upc-scan"></i><span class="d-none d-sm-inline">Verify produce</span>
+        </a>
+        <a class="btn btn-ghost btn-sm" href="/login">Sign in</a>
+        <a class="btn btn-brand btn-sm" href="/register">Get started</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="hero-eyebrow"><span class="dot"></span>Blockchain-verified agricultural supply chain</div>
+          <h1>From the farm to your fork, <em>every step on-chain.</em></h1>
+          <p class="lead">
+            AgriChain records every handover, quantity change and quality check as a hash-linked
+            transaction on a real Solidity smart contract. Scan the label, see the journey, trust the data.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-light btn-lg" href="/track"><i class="bi bi-qr-code-scan"></i>Verify a produce batch</a>
+            <a class="btn btn-outline-light btn-lg" href="#demo"><i class="bi bi-play-circle"></i>Explore the demo</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><strong id="stat-batches">—</strong><span>Batches tracked</span></div>
+            <div class="hero-stat"><strong id="stat-events">—</strong><span>On-chain events</span></div>
+            <div class="hero-stat"><strong id="stat-farmers">—</strong><span>Farmers onboarded</span></div>
+            <div class="hero-stat"><strong id="stat-completed">—</strong><span>Complete journeys</span></div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="hero-panel">
+            <div class="hero-panel-head">
+              <span>Live chain activity</span>
+              <span class="live-pill" id="chain-live"><span class="dot"></span>Checking chain</span>
+            </div>
+            <div class="hero-journey" id="hero-activity">
+              <div class="hero-journey-row"><span class="hero-journey-icon"><i class="bi bi-hourglass"></i></span>
+                <div class="flex-grow-1"><strong>Loading the latest supply-chain events…</strong><small>Reading the smart contract</small></div>
+              </div>
+            </div>
+            <div class="d-flex align-items-center justify-content-between mt-3 pt-3" style="border-top:1px solid rgba(255,255,255,.1)">
+              <div>
+                <div style="font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45);font-weight:700">Smart contract</div>
+                <div class="hash" id="hero-contract">—</div>
+              </div>
+              <a class="btn btn-outline-light btn-sm" href="/track" id="hero-featured-link">Open a journey</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Quick verification -->
+  <section class="section-tight">
+    <div class="container">
+      <div class="verify-card">
+        <div class="row g-3 align-items-center">
+          <div class="col-lg-5">
+            <h5><i class="bi bi-shield-check me-2" style="color:var(--green-600)"></i>Verify any produce batch</h5>
+            <p>Enter the Produce ID printed under the QR code on the label, or scan the label with your camera.</p>
+          </div>
+          <div class="col-lg-5">
+            <form id="verify-form" class="d-flex gap-2" novalidate>
+              <input class="form-control" id="verify-input" placeholder="e.g. AGRI-2026-AB12CD" aria-label="Produce ID" autocomplete="off">
+              <button class="btn btn-brand" type="submit"><i class="bi bi-search"></i>Verify</button>
+            </form>
+            <div class="form-text mt-2">No account needed. No private farmer data is exposed.</div>
+          </div>
+          <div class="col-lg-2 text-lg-end">
+            <button class="btn btn-soft w-100" type="button" id="verify-scan"><i class="bi bi-camera"></i>Scan QR</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Why AgriChain</div>
+        <h2>Transparency that survives every handover</h2>
+        <p>Six participants, one append-only record. Each stage is written to the blockchain and linked to the previous record by its hash.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="bi bi-link-45deg"></i></div>
+            <h5>Real on-chain records</h5>
+            <p>Every registration and stage update is a genuine transaction on the deployed Solidity contract — not a simulated badge.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon blue"><i class="bi bi-qr-code-scan"></i></div>
+            <h5>QR labels consumers can trust</h5>
+            <p>Each batch gets a printable QR label. Scanning opens a public page with its complete, verified journey.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon amber"><i class="bi bi-sliders2"></i></div>
+            <h5>Quantity discrepancies exposed</h5>
+            <p>Initial, collected, transported, stored, distributed and retail quantities are recorded so every kilogram loss is visible.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon purple"><i class="bi bi-people"></i></div>
+            <h5>Role-based authorization</h5>
+            <p>Farmers, collection centers, transporters, warehouses, distributors and retailers each record only their own stage.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="bi bi-fingerprint"></i></div>
+            <h5>Tamper detection</h5>
+            <p>Record hashes are recomputed from the database and compared with the chain. Any edit breaks the hash chain instantly.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <div class="feature-icon blue"><i class="bi bi-diagram-3"></i></div>
+            <h5>One shared source of truth</h5>
+            <p>MongoDB holds the rich operational details while the blockchain holds immutable proof. Both are checked on every verification.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section" id="how-it-works" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">The journey</div>
+        <h2>Seven steps, each anchored on-chain</h2>
+        <p>Follow the same batch from Ramesh's farm in Nashik to a retail shelf in Pune — with every quantity change preserved.</p>
+      </div>
+      <div class="flow-grid">
+        <div class="flow-step"><div class="num">01</div><i class="bi bi-flower1"></i><strong>Farmer</strong><small>Registers harvest</small></div>
+        <div class="flow-step"><div class="num">02</div><i class="bi bi-box-seam"></i><strong>Collection</strong><small>Weighs & grades</small></div>
+        <div class="flow-step"><div class="num">03</div><i class="bi bi-truck"></i><strong>Transport</strong><small>Dispatches shipment</small></div>
+        <div class="flow-step"><div class="num">04</div><i class="bi bi-building"></i><strong>Warehouse</strong><small>Stores & monitors</small></div>
+        <div class="flow-step"><div class="num">05</div><i class="bi bi-diagram-3"></i><strong>Distributor</strong><small>Moves to network</small></div>
+        <div class="flow-step"><div class="num">06</div><i class="bi bi-shop"></i><strong>Retailer</strong><small>Receives stock</small></div>
+        <div class="flow-step"><div class="num">07</div><i class="bi bi-person-check"></i><strong>Consumer</strong><small>Scans & verifies</small></div>
+      </div>
+      <div class="text-center mt-4">
+        <span class="text-muted-sm"><i class="bi bi-info-circle me-1"></i>The demo dataset tracks a 1,000 kg rice batch through 980 → 975 → 970 → 965 kg, showing where every kilogram went.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blockchain section -->
+  <section class="section" id="blockchain">
+    <div class="container">
+      <div class="chain-section">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-6">
+            <div class="eyebrow" style="color:var(--lime-300)">Under the hood</div>
+            <h2 style="margin-top:.5rem">A real contract, not a sticker</h2>
+            <p style="margin-bottom:1.2rem">
+              The backend relays signed transactions to the SupplyChain contract on a local Hardhat
+              network. Every event stores a keccak256 record hash and the previous hash, forming an
+              unbroken chain that the verifier replays on each request.
+            </p>
+            <div class="d-flex gap-2 flex-wrap">
+              <a class="btn btn-light btn-sm" href="/track"><i class="bi bi-shield-check"></i>Verify a batch</a>
+              <a class="btn btn-outline-light btn-sm" href="/login"><i class="bi bi-speedometer2"></i>Open a dashboard</a>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="row g-3">
+              <div class="col-sm-6"><div class="chain-metric"><span>Network</span><strong id="chain-network">Hardhat · 31337</strong></div></div>
+              <div class="col-sm-6"><div class="chain-metric"><span>Connection</span><strong id="chain-connection">Checking…</strong></div></div>
+              <div class="col-sm-6"><div class="chain-metric"><span>Block height</span><strong id="chain-block">—</strong></div></div>
+              <div class="col-sm-6"><div class="chain-metric"><span>Contract events</span><strong id="chain-events">—</strong></div></div>
+              <div class="col-12"><div class="chain-metric"><span>Contract address</span><strong><code id="chain-address">—</code>
+                <button class="copy-inline" type="button" id="copy-contract" style="color:#a8d5a2" title="Copy contract address"><i class="bi bi-clipboard"></i></button></strong></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo -->
+  <section class="section" id="demo" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-5">
+          <div class="eyebrow" style="color:var(--green-600);font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase">Review 2 demo</div>
+          <h2 style="font-size:clamp(1.7rem,3vw,2.3rem);margin:.5rem 0 .8rem">Sign in as any participant</h2>
+          <p style="color:var(--muted);font-size:.92rem">
+            Every demo account uses the same password. Each role has a focused dashboard that can
+            only record its own supply-chain stage — enforced both in the API and by the contract's
+            recorder allow-list.
+          </p>
+          <div class="role-strip mt-3">
+            <span class="role-chip"><i class="bi bi-shield-lock"></i>Admin</span>
+            <span class="role-chip"><i class="bi bi-flower1"></i>Farmer</span>
+            <span class="role-chip"><i class="bi bi-box-seam"></i>Collection</span>
+            <span class="role-chip"><i class="bi bi-truck"></i>Transporter</span>
+            <span class="role-chip"><i class="bi bi-building"></i>Warehouse</span>
+            <span class="role-chip"><i class="bi bi-diagram-3"></i>Distributor</span>
+            <span class="role-chip"><i class="bi bi-shop"></i>Retailer</span>
+          </div>
+          <div class="d-flex gap-2 mt-4 flex-wrap">
+            <a class="btn btn-brand" href="/login"><i class="bi bi-box-arrow-in-right"></i>Sign in to the demo</a>
+            <a class="btn btn-outline-brand" href="/register"><i class="bi bi-person-plus"></i>Create an account</a>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="card-panel">
+            <div class="card-panel-head">
+              <div><h3>Demo credentials</h3><p>Password for every account: <code style="color:var(--forest-800);background:var(--green-50);padding:.1rem .35rem;border-radius:5px">Demo@123</code></p></div>
+              <span class="badge-soft green"><i class="bi bi-check-circle"></i>Seeded</span>
+            </div>
+            <div class="card-panel-body flush">
+              <div class="table-wrap">
+                <table class="table-modern">
+                  <thead><tr><th>Role</th><th>Email</th><th class="text-end">Sign in</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Administrator</strong></td><td class="mono">admin@agrichain.local</td><td class="text-end"><button class="btn btn-soft btn-sm" data-demo-email="admin@agrichain.local">Use</button></td></tr>
+                    <tr><td><strong>Farmer</strong></td><td class="mono">farmer@agrichain.local</td><td class="text-end"><button class="btn btn-soft btn-sm" data-demo-email="farmer@agrichain.local">Use</button></td></tr>
+                    <tr><td><strong>Collection center</strong></td><td class="mono">collection@agrichain.local</td><td class="text-end"><button class="btn btn-soft btn-sm" data-demo-email="collection@agrichain.local">Use</button></td></tr>
+                    <tr><td><strong>Transporter</strong></td><td class="mono">transporter@agrichain.local</td><td class="text-end"><button class="btn btn-soft btn-sm" data-demo-email="transporter@agrichain.local">Use</button></td></tr>
+                    <tr><td><strong>Warehouse</strong></td><td class="mono">warehouse@agrichain.local</td><td class="text-end"><button class="btn btn-soft btn-sm" data-demo-email="warehouse@agrichain.local">Use</button></td></tr>
+                    <tr><td><strong>Distributor</strong></td><td class="mono">distributor@agrichain.local</td><td class="text-end"><button class="btn btn-soft btn-sm" data-demo-email="distributor@agrichain.local">Use</button></td></tr>
+                    <tr><td><strong>Retailer</strong></td><td class="mono">retailer@agrichain.local</td><td class="text-end"><button class="btn btn-soft btn-sm" data-demo-email="retailer@agrichain.local">Use</button></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="featured-batch mt-3" id="featured-batch" style="display:none">
+            <div class="d-flex gap-3 align-items-center">
+              <img id="featured-qr" alt="QR code" width="72" height="72" style="border:1px solid var(--line);border-radius:8px;background:#fff;padding:4px">
+              <div class="flex-grow-1">
+                <div class="text-muted-sm" style="font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700">Featured completed journey</div>
+                <strong id="featured-name">—</strong>
+                <div class="text-muted-sm mono" id="featured-id">—</div>
+              </div>
+              <a class="btn btn-brand btn-sm" id="featured-link" href="/track">View trail</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section">
+    <div class="container">
+      <div class="chain-section text-center" style="padding:3rem 2rem">
+        <div class="hero-eyebrow justify-content-center"><span class="dot"></span>Built for the next harvest</div>
+        <h2 style="margin:.6rem auto .6rem;max-width:650px">Give every crate, bag and box a story that can be verified.</h2>
+        <p style="max-width:560px;margin:0 auto 1.5rem">AgriChain connects farmers, intermediaries and consumers through one transparent, tamper-evident ledger.</p>
+        <div class="d-flex gap-2 justify-content-center flex-wrap">
+          <a class="btn btn-light" href="/register"><i class="bi bi-person-plus"></i>Create an account</a>
+          <a class="btn btn-outline-light" href="/track"><i class="bi bi-upc-scan"></i>Verify a produce ID</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="landing-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <a class="brand" href="/"><img src="/assets/logo.svg" alt="AgriChain logo"><span>AgriChain<small>Farm to fork ledger</small></span></a>
+          <p class="mt-3" style="font-size:.85rem;max-width:360px;color:rgba(255,255,255,.55)">
+            A blockchain-based supply chain transparency platform for agricultural produce.
+            Built with Solidity, Hardhat, Ethers.js, Node.js, MongoDB and a plain HTML/CSS/JS frontend.
+          </p>
+        </div>
+        <div class="col-6 col-lg-2"><div class="sidebar-section-label" style="padding-left:0">Platform</div><div class="d-flex flex-column gap-2"><a href="/track">Verify produce</a><a href="/login">Sign in</a><a href="/register">Register</a></div></div>
+        <div class="col-6 col-lg-2"><div class="sidebar-section-label" style="padding-left:0">Explore</div><div class="d-flex flex-column gap-2"><a href="#how-it-works">How it works</a><a href="#features">Features</a><a href="#blockchain">Blockchain</a></div></div>
+        <div class="col-lg-3"><div class="sidebar-section-label" style="padding-left:0">Demo</div><div class="d-flex flex-column gap-2"><a href="#demo">Credentials</a><a href="/track" id="footer-featured">Featured batch</a><span style="font-size:.75rem;color:rgba(255,255,255,.4)">Password: Demo@123</span></div></div>
+      </div>
+      <div class="d-flex flex-wrap justify-content-between gap-2 mt-4 pt-4" style="border-top:1px solid rgba(255,255,255,.1);font-size:.74rem;color:rgba(255,255,255,.4)">
+        <span>© <span id="year">2026</span> AgriChain · Academic project demonstration</span>
+        <span>Hardhat local chain · Chain ID 31337 · Records verified on-chain</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="/vendor/html5-qrcode/html5-qrcode.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/landing.js"></script>
+</body>
+</html>
